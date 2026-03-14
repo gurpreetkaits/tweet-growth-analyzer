@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 380px;
+      min-height: 200px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #e7e9ea;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1d9bf0, #7856ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header .logo {
+      font-size: 24px;
+    }
+    .status {
+      font-size: 13px;
+      color: #71767b;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .status.error { color: #f4212e; }
+    .status.success { color: #00ba7c; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: #1d9bf0;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #1d9bf0;
+      border: 1px solid #333;
+      margin-top: 8px;
+    }
+    .settings {
+      margin-bottom: 16px;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .setting-row label {
+      font-size: 13px;
+      color: #999;
+    }
+    .setting-row input {
+      width: 70px;
+      padding: 4px 8px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #e7e9ea;
+      font-size: 13px;
+      text-align: center;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: #1a1a1a;
+      border-radius: 2px;
+      margin: 12px 0;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar.active { display: block; }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1d9bf0, #7856ff);
+      border-radius: 2px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+    .scroll-info {
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">📊</span>
+    <h1>Tweet Growth Analyzer</h1>
+  </div>
+
+  <div class="settings">
+    <div class="setting-row">
+      <label>Min Followers</label>
+      <input type="number" id="minFollowers" value="5000">
+    </div>
+    <div class="setting-row">
+      <label>Min Views (recent)</label>
+      <input type="number" id="minViews" value="1000">
+    </div>
+    <div class="setting-row">
+      <label>Scroll rounds</label>
+      <input type="number" id="scrollRounds" value="30">
+    </div>
+  </div>
+
+  <div id="status" class="status">
+    Navigate to any X/Twitter profile and click Analyze.
+  </div>
+
+  <div id="progressBar" class="progress-bar">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <button id="analyzeBtn" class="btn btn-primary">Analyze Profile</button>
+  <button id="stopBtn" class="btn btn-secondary" style="display:none;">Stop Scrolling</button>
+
+  <div class="scroll-info">More scroll rounds = more data = better analysis</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tweet Growth Analyzer",
+  "version": "1.0.0",
+  "description": "Analyze any Twitter/X profile to discover what growth strategies actually worked",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

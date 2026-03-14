@@ -1,0 +1,8 @@
+/* Minimal content script styles - most styling is inline in the report */
+#tga-report-overlay * {
+  box-sizing: border-box;
+}
+#tga-report-overlay b, #tga-report-overlay strong {
+  font-weight: 700;
+  color: #fff;
+}
